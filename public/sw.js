@@ -1,5 +1,5 @@
 /* Keeps Tech Arena working without internet after the first visit. Raise the number when you change files. */
-const V = 'tech-arena-2';
+const V = 'tech-arena-3';
 const FILES = ['./','index.html','privacy.html','styles.css','manifest.json','icon.svg','icon-192.png','icon-512.png',
  'js/config.js','js/art.js','js/trail.js','js/projects.js','js/engine.js','js/lessons.js','js/habits.js','js/store.js','js/blocks.js','js/app.js','js/arena3d.js',
  'vendor/three.min.js','vendor/firebase-app-compat.js','vendor/firebase-auth-compat.js','vendor/firebase-firestore-compat.js',
