@@ -1,0 +1,18 @@
+{
+  "name": "kids-tech-arena-namibia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free coding, electronics and good-habits learning for Namibian children",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "scripts": {
+    "start": "node tools/serve.mjs 8090",
+    "test": "firebase emulators:exec --only auth,firestore --project demo-tech-arena \"node tests/all.mjs\"",
+    "docs": "node tools/build-docs.mjs",
+    "deploy": "firebase deploy --only hosting,firestore"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.5.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}

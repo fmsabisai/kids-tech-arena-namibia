@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kids Tech Arena Namibia</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2a2747">
+<meta name="description" content="Free coding, electronics and good-habits learning for Namibian children, in the browser. Teachers and families manage classes with a Google account.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:title" content="Kids Tech Arena Namibia">
+<meta property="og:description" content="Children learn to code, wire and build. Free for every school, club and family.">
+<meta property="og:image" content="https://kids-tech-arena-namibia.web.app/icon-512.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="bar" hidden><div class="wrap"><a class="logo" href="#home" aria-label="Tech Arena home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ffc400"/><g transform="translate(12 10) scale(.76)" id="logotok"></g></svg><span>Tech Arena</span></a><nav id="nav" aria-label="Main"></nav><button id="snd" type="button" aria-label="Sound on or off"></button><button id="out" type="button"></button></div></header>
+<div id="demo" hidden></div>
+
+<main id="home">
+<style>
+.hero{position:relative;background:linear-gradient(#1257c9,#3f94f5 62%,#9fd0ff);color:#fff;overflow:hidden}
+.hero svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;min-height:min(780px,96dvh);display:flex;flex-direction:column;padding-block:20px 26px}
+.hero .topl{display:flex;justify-content:space-between;align-items:center;gap:12px}.hero .topl nav{display:flex;gap:4px;flex-wrap:wrap}.hero .topl nav a{color:#fff;font-weight:700;text-decoration:none;padding:10px 12px}.hero .topl nav a:hover{text-decoration:underline}
+.hero h1{font-size:clamp(54px,10.5vw,128px);line-height:.88;margin-top:clamp(16px,5vh,54px);max-width:7ch}
+.hero .lead{font-size:clamp(18px,2vw,23px);line-height:1.4;margin-top:16px;max-width:29ch}
+.doors{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.doors a{color:#2a2747;background:#fff;border-radius:20px;padding:14px 18px;text-decoration:none;display:flex;gap:14px;align-items:center;box-shadow:inset 0 -6px 0 rgba(42,39,71,.16)}.doors a:hover{background:#ffc400}.doors b{font:800 22px/1.1 Grandstander,sans-serif;display:block}.doors .animal{width:58px;height:58px;flex:none}
+@media(max-width:760px){.doors{grid-template-columns:1fr;gap:9px}.doors a{padding:8px 14px}.doors .animal{width:46px;height:46px}.hero .in{min-height:0;padding-bottom:18px}.hero .lead{margin-bottom:300px}.hero{background:linear-gradient(to top,#f3ddbb 236px,transparent 236px),linear-gradient(#1257c9,#3f94f5 62%,#9fd0ff)}.hero svg.sc{inset:auto 0 232px 0;height:320px}.hero .topl nav a:not(.k){display:none}}
+</style>
+<section class="hero">
+<svg class="sc" viewBox="0 0 1400 800" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#f47b2a"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#d9541a"/><stop offset="1" stop-color="#9c2f0c"/></linearGradient><radialGradient id="g3"><stop offset="0" stop-color="#fff6c9" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd84a" stop-opacity=".4"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient><linearGradient id="g4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3a8"/><stop offset=".6" stop-color="#ffc400"/><stop offset="1" stop-color="#f39a00"/></linearGradient></defs>
+<circle cx="1010" cy="235" r="330" fill="url(#g3)"/>
+<path d="M0 560C200 500 330 520 520 470c150-40 260 30 420 0 180-34 300-90 460-60v400H0z" fill="#e88a4e"/>
+<g id="ledsun"><path d="M968 330v190M1052 330v220" stroke="#cfd6e4" stroke-width="13"/><path d="M1052 380h26" stroke="#cfd6e4" stroke-width="13"/><path d="M905 170a105 105 0 0 1 210 0v130H905z" fill="url(#g4)"/><path d="M892 292h236v34H892z" fill="#f39a00" /><path d="M930 176a80 80 0 0 1 52-74" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" opacity=".85"/><path d="M968 292v-72h36M1052 292v-54l-40-24" stroke="#c27700" stroke-width="9" fill="none" opacity=".75"/></g>
+<path d="M360 800C520 690 700 640 860 540c90-56 150-90 230-96 30 80-60 150-30 230 14 40 60 80 130 126z" fill="url(#g1)"/><path d="M1090 444c120 10 220 120 310 150v206h-210c-70-46-116-86-130-126-30-80 60-150 30-230z" fill="url(#g2)"/>
+<path d="M0 640c220-50 420 40 640 30 260-12 480 40 760 20v110H0z" fill="#fff3df"/><path d="M0 700c260-30 500 30 760 24 240-6 420 20 640 10v66H0z" fill="#f3ddbb"/>
+<g stroke="#2b1a12" stroke-linecap="round" fill="none"><path d="M690 706c4-60-6-90 4-150M694 610c-24-20-44-24-56-50M693 580c20-16 34-26 40-50M650 582c-14 0-24-8-32-20M722 552c14-4 22-12 30-20" stroke-width="11"/><path d="M1312 716c-2-50 8-80 0-130M1310 640c20-14 40-20 48-42M1312 612c-16-12-32-16-42-36" stroke-width="10"/></g>
+<path d="M1156 546C1110 640 1040 640 1000 600c-24-24-30-46-32-80" stroke="#e01e5a" stroke-width="9" fill="none" stroke-linecap="round"/>
+<g transform="translate(1118 372) scale(1.2)" id="herotok"></g>
+</svg>
+<div class="wrap in"><div class="topl"><span class="disp" style="font-size:21px">Free for every Namibian school and family</span><nav aria-label="On this page"><a href="#see">See it work</a><a href="#parents">For parents</a><a href="#teachers">For teachers</a></nav></div>
+<h1>Tech Arena</h1><p class="lead">Children learn to code, wire and build, and grow good manners on the way. No kit to buy. It all happens on the screen, in places they know.</p>
+<div class="doors" id="doors"><a href="#kid-login"><span data-a="meerkat"></span><span><b>I am a learner</b>Play, solve and build</span></a><a href="#parent-login"><span data-a="elephant"></span><span><b>I am a parent</b>See what my child made</span></a><a href="#teacher-login"><span data-a="oryx"></span><span><b>I am a teacher</b>Run my class</span></a></div></div>
+</section>
+
+<style>.see{background:#2a2747;color:#fff;padding-block:clamp(34px,5vw,64px)}.see .g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;margin-top:22px}.see .stage3d{border-radius:22px;height:clamp(300px,42vw,520px);flex:none}.see .code{display:flex;flex-direction:column;gap:14px}.see label{font-size:18px}.see p{color:#dcd8ff}.see pre{flex:1;background:#17142d;font-size:14px}@media(max-width:860px){.see .g{grid-template-columns:1fr}}</style>
+<section class="see" id="see"><div class="wrap"><h2>A real program, running now</h2><p style="margin-top:8px">This is the Etosha gate, one of ten machines children build. Move the car and watch the code open the gate.</p>
+<div class="g"><div class="stage3d" id="demo3d"></div><div class="code"><label for="carfar">How far is the car? <output id="carout">120 cm</output><input id="carfar" type="range" min="5" max="200" value="120"></label><pre id="democode"></pre><a class="btn sun" href="#kid-login">Try building one</a></div></div></div></section>
+
+<style>.jrn{background:#1f6feb;color:#fff;padding-block:clamp(34px,5vw,64px)}.jrn .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:16px}.jrn ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}.jrn li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}.jrn li .pi{width:52px;height:52px;border-radius:14px}.jrn li b{font:800 20px/1.1 Grandstander,sans-serif}.jrn li span{display:block;font-size:16px;color:#e3efff}@media(max-width:820px){.jrn .g{grid-template-columns:1fr}}</style>
+<section class="jrn" id="journey"><div class="wrap"><h2>Learning to code is a journey across the country</h2><div class="g"><div id="homemap"></div><ol id="homeplaces"></ol></div></div></section>
+
+<style>.gwb{background:#ffc400;color:#2a2747;padding-block:clamp(34px,5vw,64px)}.gwb .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:10px}.gwb .trio{display:flex;align-items:flex-end;margin-top:14px;max-width:460px}.gwb .trio svg{flex:1;width:33%;margin-inline:-6px}.gwb ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 26px}.gwb li{padding:9px 0;border-bottom:2px solid #2a274733}.gwb li b{font:800 20px/1.15 Grandstander,sans-serif;display:block}@media(max-width:820px){.gwb .g{grid-template-columns:1fr}}@media(max-width:480px){.gwb ul{grid-template-columns:1fr}}</style>
+<section class="gwb" id="ways-home"><div class="wrap"><h2>Clever hands, good heart</h2><div class="g"><div><p style="font-size:19px">Saying sorry has steps. So does washing your hands. Children learn good habits the same way they learn to code: watch it, do it, choose well.</p><div class="trio" id="trio"></div></div><ul id="gwlist"></ul></div></div></section>
+
+<style>.fam{background:#f26b1d;color:#2a1206;padding-block:clamp(34px,5vw,64px)}.fam .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:clamp(22px,5vw,64px);align-items:center}.fam dl{margin:22px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}.fam dt{font:800 21px/1.15 Grandstander,sans-serif}.fam dd{margin:4px 0 0}.wa{background:#fff;color:#2a2747;border-radius:26px;padding:20px;box-shadow:0 10px 0 #b8430f}.wa .msg{background:#dff7cf;border-radius:4px 18px 18px 18px;padding:14px 16px;white-space:pre-line;font-size:16px;line-height:1.45;margin-top:12px}@media(max-width:860px){.fam .g{grid-template-columns:1fr}}@media(max-width:520px){.fam dl{grid-template-columns:1fr}}</style>
+<section class="fam" id="parents"><div class="wrap g"><div><h2>Parents see the thinking, not just a score</h2><dl>
+<div><dt>Watch their program run</dt><dd>Press play and see the solution your child wrote, step by step.</dd></div>
+<div><dt>A question for supper</dt><dd>One good question each week about what they learned, so that you can talk about it even if you have never coded.</dd></div>
+<div><dt>A game with no phone</dt><dd>Ten minutes with stones, clapping or a spoon. It teaches the same idea.</dd></div>
+<div><dt>Send a cheer</dt><dd>Your words are waiting on the screen when your child signs in.</dd></div>
+<div><dt>You choose the time</dt><dd>Set the minutes per day. When time is up, Tok goes to sleep.</dd></div>
+<div><dt>Quiet and safe</dt><dd>No adverts, no strangers and no chat between children. We keep a first name, never a photo.</dd></div></dl></div>
+<div class="wa"><b>The weekly note, ready for WhatsApp</b><div class="msg" id="samplenote"></div><p class="sm" style="margin-top:10px">Example with an invented learner. Also in Afrikaans.</p></div></div></section>
+
+<style>.tea{padding-block:clamp(34px,5vw,64px)}.tea ul{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;color:#2a2747}.tea li{padding:18px;min-height:170px;font-size:16px;line-height:1.4}.tea li b{font:800 32px/1 Grandstander,sans-serif;display:block;margin-bottom:8px}.tea li:nth-child(1){background:#ffc400;border-radius:20px 0 0 20px;}.tea li:nth-child(2){background:#7fe0e6}.tea li:nth-child(3){background:#ff9ab8}.tea li:nth-child(4){background:#a7dfa0;border-radius:0 20px 20px 0}.tea .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:28px}@media(max-width:820px){.tea ul,.tea .g{grid-template-columns:1fr}.tea li{min-height:0;border-radius:14px!important}}</style>
+<section class="tea" id="teachers"><div class="wrap"><h2>One 40-minute period, already planned</h2><p style="margin-top:8px">The Grade 4 to 7 Information and Communication syllabus gives one period a week and does not include coding. Each lesson here is made to fit into that one period.</p>
+<ul><li><b>5 min</b>Start with something learners know from home.</li><li><b>10 min</b>A game on the ground. No computer needed.</li><li><b>17 min</b>Puzzles or a 3D build. Two learners can share one device.</li><li><b>8 min</b>Hunt a bug together, then say what we learned.</li></ul>
+<div class="g"><div><h3>See who needs you</h3><p>Tech Arena shows who is stuck, on which puzzle, and what to try.</p></div><div><h3>Less paperwork</h3><p>Register, login cards, marks from A to U and a file for your spreadsheet.</p></div><div><h3>Weak internet is fine</h3><p>After the first visit, the app opens and works without internet. Work is sent when the connection returns.</p></div></div>
+<div class="row" style="margin-top:26px"><a class="btn big" href="#teacher-login">Open the teacher space</a><a class="btn big line" href="#kid-login">Play as a learner</a></div></div></section>
+
+<style>.ask{background:var(--soft);padding-block:clamp(30px,4vw,52px)}.ask details{border-bottom:2px solid var(--line);padding:12px 0}.ask summary{font:800 20px Grandstander,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px}.ask summary::before{content:"+";color:var(--pt);font-size:28px}.ask details[open] summary::before{content:"–"}.foot{background:#2a2747;color:#fff;padding-block:26px}.foot a{color:#ffd644}</style>
+<section class="ask"><div class="wrap"><h2>Questions people ask</h2>
+<details><summary>What does it cost?</summary><p>Nothing. Tech Arena is free for everyone who wants to learn with it or manage classes. All you need is a Google account to sign in.</p></details>
+<details><summary>Must every child have a Google account?</summary><p>No. An adult signs in with Google on the device. In class, use one Google account that belongs to the school. Learners then choose their name and tap their three secret animals. A child who learns at home without a class can press Play on my own.</p></details>
+<details><summary>Do we need to buy an Arduino?</summary><p>No. The boards, sensors, motors and wires in the Build Arena are virtual and work only on the screen. The code beside them is written the way real Arduino C++ and MicroPython are written, so the knowledge carries over if a real board ever arrives.</p></details>
+<details><summary>Can a child who cannot read yet join in?</summary><p>Yes. The first places use pictures and arrows, every task can be read aloud where the device has a voice, and children sign in by tapping three animals.</p></details>
+<details><summary>What does a child need?</summary><p>A phone, tablet or computer with a modern web browser. The 3D arena needs a slightly newer device. The puzzles and patterns run on simple ones.</p></details>
+<details><summary>Is this an official syllabus?</summary><p>No. It is extra learning that fits beside the national syllabus. Schools decide how to use the marks.</p></details></div></section>
+<footer class="foot"><div class="wrap row"><b class="disp" style="font-size:24px">Tech Arena</b><span class="grow">Code, wire and build, from the Namib to the Zambezi.</span><a href="#kid-login">Learner</a><a href="#parent-login">Parent</a><a href="#teacher-login">Teacher</a><a href="docs/">Guides</a><a href="privacy.html">Privacy</a></div></footer>
+</main>
+<main id="app" hidden></main>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script src="js/config.js"></script><script src="js/art.js"></script><script src="js/trail.js"></script><script src="js/projects.js"></script><script src="js/engine.js"></script><script src="js/lessons.js"></script><script src="js/store.js"></script><script src="js/habits.js"></script><script src="js/blocks.js"></script><script src="js/app.js"></script>
+</body>
+</html>

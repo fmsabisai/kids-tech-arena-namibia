@@ -1,0 +1,69 @@
+rules_version = '2';
+// Kids Tech Arena Namibia. Everybody signs in with a Google account; nothing is open to visitors.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function me() { return request.auth.uid; }
+    function signedIn() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com'; }
+    // Whoever makes a class is its teacher. Only that account can manage it.
+    function owns() { return signedIn() && resource.data.teacher == me(); }
+    function makes() { return signedIn() && request.resource.data.teacher == me(); }
+
+    function secret(learner) { return get(/databases/$(db)/documents/secrets/$(learner)).data; }
+    function claimPath(learner) { return /databases/$(db)/documents/claims/$(me() + '_' + learner); }
+    // A claim only counts while its key still matches, so new codes lock old devices out.
+    function holds(learner, role) {
+      return signedIn() && exists(claimPath(learner))
+        && get(claimPath(learner)).data.role == role
+        && get(claimPath(learner)).data.key == (role == 'learner' ? secret(learner).key : secret(learner).fam);
+    }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    match /teachers/{uid} {
+      allow read, delete: if signedIn() && me() == uid;
+      allow create, update: if signedIn() && me() == uid
+        && request.resource.data.keys().hasOnly(['school'])
+        && request.resource.data.school is string && request.resource.data.school.size() <= 60;
+    }
+
+    // Class page: first names and animal pictures. Only for someone who knows the code. Nobody can list classes.
+    match /classes/{code} {
+      allow get: if signedIn();
+      allow list: if owns();
+      allow create: if makes();
+      allow update: if owns() && makes();
+      allow delete: if owns();
+    }
+    match /learners/{id} {
+      allow get: if owns() || holds(id, 'learner') || holds(id, 'parent');
+      allow list: if owns();
+      allow create: if makes();
+      allow delete: if owns();
+      allow update: if (owns() && makes())
+        || (holds(id, 'learner') && changed().hasOnly(['pr', 'mins', 'art', 'inv', 'ty', 'prom', 'at']))
+        || (holds(id, 'parent') && changed().hasOnly(['ch', 'lim'])
+            && request.resource.data.lim is int && request.resource.data.lim >= 0 && request.resource.data.lim <= 90);
+    }
+    // Picture passwords and family codes: the teacher only.
+    match /secrets/{id} {
+      allow read, delete: if owns();
+      allow create: if makes();
+      allow update: if owns() && makes();
+    }
+    // Family code to learner. The code is 12 random characters. Nobody can list them.
+    // A code alone opens nothing: the claim below must also match the learner's secret.
+    match /families/{code} {
+      allow get: if signedIn();
+      allow create: if makes();
+      allow delete: if owns();
+    }
+    match /claims/{id} {
+      allow read, delete: if signedIn() && id.matches(me() + '_.*');
+      allow create, update: if signedIn()
+        && request.resource.data.uid == me()
+        && id == me() + '_' + request.resource.data.learner
+        && request.resource.data.keys().hasOnly(['uid', 'learner', 'role', 'key'])
+        && ((request.resource.data.role == 'learner' && request.resource.data.key == secret(request.resource.data.learner).key)
+          || (request.resource.data.role == 'parent' && request.resource.data.key == secret(request.resource.data.learner).fam));
+    }
+  }
+}
